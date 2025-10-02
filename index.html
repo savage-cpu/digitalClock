@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center h-screen bg-gray-100 text-gray-900 bg-gray-500">
+    <div class="w-80 max-w-md p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center text-gray-100">
+        <!-- Clock -->
+         <div class="flex items-baseline justify-center gap-1 text-7xl font-bold">
+            <span id="hours">00</span>
+            <span>:</span>
+            <span id="minutes">00</span>
+            <span id="seconds" class="text-3xl align-sub ml-1">00</span>
+            <span id="ampm" class="text-xl align-super ml-2 font-semibold"></span>
+         </div>
+
+        <!-- Today -->
+        <div id="date" class="mt-2 text-lg text-gray-100">
+            Monday, January, 2001
+        </div>
+
+         <!-- Controls -->
+          <div class="flex flex-wrap justify-center gap-2 mt-5">
+            <button id="formatBtn" class="px-3 py-2 rounded-lg bg-sky-500 text-white text-sm font-semibold hover:bg-sky-700">24-hour</button>
+            <button id="secondBtn" class="px-3 py-2 rounded-lg bg-violet-500 text-white text-sm font-semibold hover:bg-violet-700">Seconds: ON</button>
+          </div> 
+    </div>
+</body>
+<script>
+    const hoursEm = document.getElementById('hours');
+    const minutesEm = document.getElementById('minutes');
+    const secondsEm = document.getElementById('seconds');
+    const dateEm = document.getElementById('date');
+    const ampmEm = document.getElementById('ampm');
+    const formatBtn = document.getElementById('formatBtn');
+    const secondBtn = document.getElementById('secondBtn');
+
+    let use24hour = true;
+    let showSeconds = true;
+    let darkMode = false;
+
+    function updateClock() {
+        const now = new Date();
+
+        let hrs = now.getHours();
+        const mins = now.getMinutes();
+        const secs = now.getSeconds();
+    
+        //Date Format
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Fridays', 'Saturdays'];
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        dateEm.textContent = `${days[now.getDay()]}, ${months[now.getMonth()]}, ${now.getFullYear()}`;
+
+        let ampm = '';
+        if (!use24hour) {
+            ampm = hrs >= 12 ? 'PM' : 'AM';
+            hrs = hrs % 12 || 12;
+        }
+
+    
+        // Pad with zeros it simpy add zero before 
+      hoursEm.textContent = String(hrs).padStart(2, '0');
+      minutesEm.textContent = String(mins).padStart(2, '0');
+      secondsEm.textContent = String(secs).padStart(2, '0');
+      ampmEm.textContent = ampm;
+
+      ampmEm.style.display = use24hour ? 'none' : 'inline';
+      secondsEm.style.display = showSeconds ? 'inline' : 'none';
+    }
+
+    // Run immediately
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Controls
+    formatBtn.addEventListener('click', () => {
+      use24hour = !use24hour;
+      formatBtn.textContent = use24hour ? '24-hour' : '12-hour';
+      updateClock();
+    });
+
+    secondBtn.addEventListener('click', () => {
+      showSeconds = !showSeconds;
+      secondBtn.textContent = `Seconds: ${showSeconds ? 'ON' : 'OFF'}`;
+      updateClock();
+    });
+</script>
+</html>
